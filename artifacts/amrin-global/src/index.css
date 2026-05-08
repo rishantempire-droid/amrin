@@ -109,6 +109,20 @@
   --destructive-border: hsl(var(--destructive));
 }
 
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.scroll-auto-infinite {
+  animation: scrollLeft 30s linear infinite;
+  display: flex;
+  width: max-content;
+}
+.scroll-auto-infinite:hover {
+  animation-play-state: paused;
+}
+
+
 .dark {
   --background: 211 44% 14%; /* Dark Gunmetal */
   --foreground: 0 0% 100%; /* White */

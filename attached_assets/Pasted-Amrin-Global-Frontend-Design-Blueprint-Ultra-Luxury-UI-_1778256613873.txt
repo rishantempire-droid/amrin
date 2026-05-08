@@ -1,0 +1,697 @@
+Amrin Global — Frontend Design Blueprint (Ultra Luxury UI/UX)
+
+This is the exact frontend design direction you can give your developer or Replit AI.
+
+⸻
+
+WEBSITE DESIGN STYLE
+
+Overall Feel
+
+Your website should feel like:
+
+* Luxury international corporation
+* Billion-dollar logistics company
+* AI-powered trade platform
+* Premium enterprise SaaS
+* Modern global business brand
+
+Design Style:
+
+* Minimal luxury
+* Dark premium UI
+* Soft animations
+* Corporate elegance
+* Cinematic layout
+* Smooth interactions
+
+⸻
+
+GLOBAL DESIGN RULES
+
+Layout Style
+
+* Full-width sections
+* Large spacing
+* Clean typography
+* Premium white space
+* Large headings
+* Smooth scrolling
+* Glassmorphism effects
+* Soft shadows
+* Rounded premium cards
+
+⸻
+
+COLOR USAGE SYSTEM
+
+Main Background
+
+Spring Wood #F9F6EE
+
+Use for:
+
+* Main website background
+* Elegant light sections
+
+⸻
+
+Premium Dark Sections
+
+Dark Gunmetal #142334
+
+Use for:
+
+* Hero section
+* Footer
+* CTA sections
+* Premium highlight sections
+
+⸻
+
+Luxury Accent Color
+
+Rodeo Dust #C9AD98
+
+Use for:
+
+* Buttons
+* Highlights
+* Borders
+* Icons
+* Hover effects
+* Glow effects
+* Statistics
+* Interactive elements
+
+⸻
+
+Card Background
+
+Platinum #EAE3E0
+
+Use for:
+
+* Service cards
+* Info sections
+* Glass cards
+
+⸻
+
+TYPOGRAPHY SYSTEM
+
+Heading Font
+
+Satoshi / Clash Display
+
+Style:
+
+* Bold
+* Elegant
+* Large spacing
+* Premium luxury feel
+
+⸻
+
+Body Font
+
+Inter
+
+Style:
+
+* Minimal
+* Clean
+* Highly readable
+
+⸻
+
+NAVBAR DESIGN
+
+Navbar Style
+
+* Transparent at top
+* Blur glass effect on scroll
+* Sticky navbar
+* Smooth animation
+
+⸻
+
+Left Side
+
+Amrin Global logo
+
+Logo style:
+
+* Gold/Rodeo Dust accent
+* Minimal icon
+* Premium typography
+
+⸻
+
+Center Menu
+
+* Home
+* About
+* Services
+* China Sourcing
+* Tracking
+* Trade Intelligence
+* Contact
+
+Hover Effect:
+
+* Smooth underline animation
+* Luxury glow
+
+⸻
+
+Right Side Buttons
+
+Primary Button
+
+“Get Quote”
+
+Style:
+
+* Rodeo Dust background
+* Dark text
+* Hover glow effect
+
+Secondary Button
+
+“Track Shipment”
+
+Style:
+
+* Transparent border
+* Platinum border
+* White hover fill
+
+⸻
+
+HERO SECTION DESIGN
+
+Layout
+
+Split cinematic layout.
+
+⸻
+
+Left Side
+
+Large luxury heading.
+
+Example:
+
+“Connecting China To India Through Intelligent Global Trade”
+
+Subheading:
+Premium short paragraph about sourcing, logistics, and international trade.
+
+Buttons:
+
+* Get Started
+* Explore Services
+
+⸻
+
+Right Side
+
+3D animated globe/map.
+
+Include:
+
+* China to India route lines
+* Moving shipment dots
+* Floating container icons
+* Glowing trade routes
+
+⸻
+
+Hero Background
+
+Dark Gunmetal gradient with:
+
+* Animated particles
+* Soft moving light effects
+* Gradient mesh
+* Subtle world map texture
+
+⸻
+
+Hero Animations
+
+* Text reveal animation
+* Floating cards
+* Smooth fade-in
+* Mouse movement interaction
+* Background glow movement
+
+⸻
+
+TRUST BAR SECTION
+
+Below hero.
+
+Include:
+
+* Countries served
+* Shipments completed
+* Verified suppliers
+* Years of experience
+
+Style:
+
+* Floating glass card
+* Animated counters
+* Premium icons
+
+⸻
+
+SERVICES SECTION
+
+Section Layout
+
+3-column premium card grid.
+
+⸻
+
+Card Design
+
+Glassmorphism cards:
+
+* Soft blur
+* Platinum background
+* Hover elevation
+* Luxury shadows
+
+⸻
+
+Card Hover Animation
+
+On hover:
+
+* Card lifts
+* Gold border glow
+* Icon animation
+* Smooth transition
+
+⸻
+
+Service Icons
+
+Use:
+
+* Minimal line icons
+* Gold/Rodeo Dust accents
+
+⸻
+
+CHINA SPECIALIZATION SECTION
+
+This should be the most premium section.
+
+⸻
+
+Layout
+
+Dark background section.
+
+Include:
+
+* Chinese factory visuals
+* Port visuals
+* Logistics visuals
+
+⸻
+
+Left Side
+
+Luxury typography:
+“China To India Trade Specialists”
+
+⸻
+
+Right Side
+
+Interactive cards:
+
+* Factory verification
+* Product sourcing
+* Yiwu market sourcing
+* Guangzhou sourcing
+* Alibaba verification
+
+⸻
+
+Animation
+
+Cards appear while scrolling.
+
+⸻
+
+GLOBAL TRADE MAP SECTION
+
+Background
+
+Dark cinematic section.
+
+⸻
+
+Main Element
+
+Interactive world map.
+
+Include:
+
+* Animated trade routes
+* Port markers
+* Shipment movements
+* Glow animations
+
+⸻
+
+Floating Statistics
+
+Cards floating around map:
+
+* Active shipments
+* Countries
+* Suppliers
+* Clients
+
+⸻
+
+PROCESS TIMELINE SECTION
+
+Design
+
+Horizontal animated timeline.
+
+Steps:
+
+1. Source Product
+2. Verify Supplier
+3. Inspect Quality
+4. Ship Internationally
+5. Customs Clearance
+6. Delivery
+
+⸻
+
+Effects
+
+* Scroll-triggered animation
+* Moving timeline glow
+* Interactive icons
+
+⸻
+
+CLIENT TESTIMONIALS SECTION
+
+Layout
+
+Luxury auto-scrolling testimonials.
+
+⸻
+
+Card Style
+
+* Glass cards
+* Soft shadow
+* Video testimonial option
+* Client company logos
+
+⸻
+
+Animation
+
+Infinite horizontal movement.
+
+⸻
+
+TRADE INTELLIGENCE SECTION
+
+Design Style
+
+Premium enterprise dashboard feel.
+
+Include:
+
+* Currency rates
+* China market trends
+* Shipping updates
+* Port congestion
+* Commodity pricing
+
+⸻
+
+UI Style
+
+Dark dashboard with:
+
+* Graphs
+* Data cards
+* Animated charts
+
+⸻
+
+CALL TO ACTION SECTION
+
+Background
+
+Dark Gunmetal with glow effect.
+
+⸻
+
+Center Content
+
+Large luxury text:
+“Start Your Global Trade Journey”
+
+Buttons:
+
+* Schedule Consultation
+* Request Quote
+
+⸻
+
+Background Effects
+
+* Animated gradient
+* Floating light
+* Particle motion
+
+⸻
+
+FOOTER DESIGN
+
+Footer Style
+
+Luxury corporate footer.
+
+Background:
+Dark Gunmetal
+
+⸻
+
+Footer Layout
+
+4-column layout.
+
+Column 1
+
+Logo + company intro
+
+Column 2
+
+Quick links
+
+Column 3
+
+Services
+
+Column 4
+
+Contact + WhatsApp + Email
+
+⸻
+
+Bottom Footer
+
+Thin luxury divider line.
+
+Include:
+
+* Copyright
+* Privacy Policy
+* Social icons
+
+⸻
+
+PREMIUM UI EFFECTS
+
+MUST HAVE EFFECTS
+
+Smooth Scrolling
+
+Use Lenis smooth scroll.
+
+⸻
+
+Mouse Glow Effect
+
+Soft glow following cursor.
+
+⸻
+
+Magnetic Buttons
+
+Buttons slightly move toward cursor.
+
+⸻
+
+Glassmorphism
+
+Blur background premium cards.
+
+⸻
+
+Scroll Animations
+
+Fade-up animations while scrolling.
+
+⸻
+
+Floating Animations
+
+Cards slightly floating continuously.
+
+⸻
+
+Premium Hover Effects
+
+* Glow borders
+* Smooth scaling
+* Shadow movement
+
+⸻
+
+WEBSITE TRANSITIONS
+
+Page Transition
+
+Dark fade transition between pages.
+
+⸻
+
+Section Transition
+
+Smooth cinematic reveal animations.
+
+⸻
+
+MOBILE DESIGN
+
+Mobile Feel
+
+Should still feel premium.
+
+⸻
+
+Mobile Navbar
+
+Luxury slide menu with blur background.
+
+⸻
+
+Mobile Hero
+
+Stacked layout with animated globe smaller.
+
+⸻
+
+Mobile Animations
+
+Optimized smooth lightweight animations.
+
+⸻
+
+LOADING SCREEN
+
+Ultra Premium Loader
+
+Dark background.
+
+Include:
+
+* Animated logo
+* Trade route animation
+* Luxury loading bar
+
+⸻
+
+BEST FRONTEND FEATURES
+
+Add These
+
+AI Chat Widget
+
+Floating AI assistant.
+
+⸻
+
+Floating WhatsApp
+
+Premium rounded button.
+
+⸻
+
+Live Shipment Counter
+
+Real-time statistics animation.
+
+⸻
+
+Dynamic Cursor
+
+Custom elegant cursor.
+
+⸻
+
+Dark/Light Luxury Mode
+
+Animated theme switch.
+
+⸻
+
+Interactive Charts
+
+Live business insights.
+
+⸻
+
+Animated Numbers
+
+Luxury counting effect.
+
+⸻
+
+FINAL FRONTEND EXPERIENCE
+
+Amrin Global frontend should feel like:
+
+* Apple-level smoothness
+* Luxury corporate brand
+* Enterprise AI platform
+* Premium international logistics company
+* Billion-dollar trade ecosystem
+
+Every scroll should feel:
+
+* Smooth
+* Elegant
+* Premium
+* Intelligent
+* Cinematic
+* High-value

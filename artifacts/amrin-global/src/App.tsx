@@ -1,9 +1,10 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppLayout } from "@/components/layout/AppLayout";
 import NotFound from "@/pages/not-found";
+import { AnimatePresence, motion } from "framer-motion";
 
 // Pages
 import Home from "@/pages/Home";
@@ -24,21 +25,32 @@ const queryClient = new QueryClient({
   },
 });
 
-function Router() {
+function AnimatedRoutes() {
+  const [location] = useLocation();
+
   return (
-    <AppLayout>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/services" component={Services} />
-        <Route path="/china-sourcing" component={ChinaSourcing} />
-        <Route path="/tracking" component={Tracking} />
-        <Route path="/quote" component={Quote} />
-        <Route path="/contact" component={Contact} />
-        <Route path="/trade-intelligence" component={TradeIntelligence} />
-        <Route path="/about" component={About} />
-        <Route component={NotFound} />
-      </Switch>
-    </AppLayout>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="w-full h-full"
+      >
+        <Switch location={location}>
+          <Route path="/" component={Home} />
+          <Route path="/services" component={Services} />
+          <Route path="/china-sourcing" component={ChinaSourcing} />
+          <Route path="/tracking" component={Tracking} />
+          <Route path="/quote" component={Quote} />
+          <Route path="/contact" component={Contact} />
+          <Route path="/trade-intelligence" component={TradeIntelligence} />
+          <Route path="/about" component={About} />
+          <Route component={NotFound} />
+        </Switch>
+      </motion.div>
+    </AnimatePresence>
   );
 }
 
@@ -46,8 +58,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
+        <WouterRouter base={import.meta.env.BASE_URL?.replace(/\/$/, "") || ""}>
+          <AppLayout>
+            <AnimatedRoutes />
+          </AppLayout>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>
