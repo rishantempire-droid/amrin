@@ -1,10 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db, quotesTable } from "@workspace/db";
-import {
-  CreateQuoteBody,
-  HealthCheckResponse,
-} from "@workspace/api-zod";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
+import { CreateQuoteBody, UpdateQuoteStatusBody } from "@workspace/api-zod";
 
 const router: IRouter = Router();
 
@@ -19,16 +16,20 @@ function estimateCost(quantity: number, weight: number | null, shippingMethod: s
   return { cost, days, duty };
 }
 
-router.get("/quotes", async (req, res): Promise<void> => {
-  const quotes = await db.select().from(quotesTable).orderBy(desc(quotesTable.createdAt));
-  res.json(quotes.map(q => ({
+function serializeQuote(q: typeof quotesTable.$inferSelect) {
+  return {
     ...q,
     quantity: Number(q.quantity),
     weight: q.weight != null ? Number(q.weight) : undefined,
     estimatedCost: Number(q.estimatedCost),
     estimatedDays: q.estimatedDays,
     importDutyEstimate: Number(q.importDutyEstimate),
-  })));
+  };
+}
+
+router.get("/quotes", async (_req, res): Promise<void> => {
+  const quotes = await db.select().from(quotesTable).orderBy(desc(quotesTable.createdAt));
+  res.json(quotes.map(serializeQuote));
 });
 
 router.post("/quotes", async (req, res): Promise<void> => {
@@ -37,10 +38,8 @@ router.post("/quotes", async (req, res): Promise<void> => {
     res.status(400).json({ error: parsed.error.message });
     return;
   }
-
   const { product, quantity, originCountry, destinationCountry, weight, shippingMethod, contactEmail, contactName } = parsed.data;
   const { cost, days, duty } = estimateCost(quantity, weight ?? null, shippingMethod);
-
   const [quote] = await db.insert(quotesTable).values({
     product,
     quantity: String(quantity),
@@ -55,17 +54,24 @@ router.post("/quotes", async (req, res): Promise<void> => {
     importDutyEstimate: String(duty),
     status: "pending",
   }).returning();
-
   req.log.info({ quoteId: quote.id }, "Quote created");
+  res.status(201).json(serializeQuote(quote));
+});
 
-  res.status(201).json({
-    ...quote,
-    quantity: Number(quote.quantity),
-    weight: quote.weight != null ? Number(quote.weight) : undefined,
-    estimatedCost: Number(quote.estimatedCost),
-    estimatedDays: quote.estimatedDays,
-    importDutyEstimate: Number(quote.importDutyEstimate),
-  });
+router.patch("/quotes/:id/status", async (req, res): Promise<void> => {
+  const raw = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  const id = parseInt(raw, 10);
+  const parsed = UpdateQuoteStatusBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.message });
+    return;
+  }
+  const [quote] = await db.update(quotesTable).set({ status: parsed.data.status }).where(eq(quotesTable.id, id)).returning();
+  if (!quote) {
+    res.status(404).json({ error: "Quote not found" });
+    return;
+  }
+  res.json(serializeQuote(quote));
 });
 
 export default router;

@@ -29,6 +29,20 @@ export interface CreateQuoteBody {
   contactName: string;
 }
 
+export type UpdateQuoteStatusBodyStatus =
+  (typeof UpdateQuoteStatusBodyStatus)[keyof typeof UpdateQuoteStatusBodyStatus];
+
+export const UpdateQuoteStatusBodyStatus = {
+  pending: "pending",
+  processing: "processing",
+  completed: "completed",
+  rejected: "rejected",
+} as const;
+
+export interface UpdateQuoteStatusBody {
+  status: UpdateQuoteStatusBodyStatus;
+}
+
 export type QuoteStatus = (typeof QuoteStatus)[keyof typeof QuoteStatus];
 
 export const QuoteStatus = {
@@ -63,6 +77,20 @@ export interface CreateInquiryBody {
   service?: string;
   message: string;
   budget?: string;
+}
+
+export type UpdateInquiryStatusBodyStatus =
+  (typeof UpdateInquiryStatusBodyStatus)[keyof typeof UpdateInquiryStatusBodyStatus];
+
+export const UpdateInquiryStatusBodyStatus = {
+  new: "new",
+  in_review: "in_review",
+  responded: "responded",
+  closed: "closed",
+} as const;
+
+export interface UpdateInquiryStatusBody {
+  status: UpdateInquiryStatusBodyStatus;
 }
 
 export type InquiryStatus = (typeof InquiryStatus)[keyof typeof InquiryStatus];
@@ -118,6 +146,33 @@ export interface ShipmentTracking {
   events: TrackingEvent[];
 }
 
+export interface CreateShipmentBody {
+  trackingNumber: string;
+  product: string;
+  origin: string;
+  destination: string;
+  estimatedDelivery: string;
+}
+
+export type UpdateShipmentStatusBodyStatus =
+  (typeof UpdateShipmentStatusBodyStatus)[keyof typeof UpdateShipmentStatusBodyStatus];
+
+export const UpdateShipmentStatusBodyStatus = {
+  order_placed: "order_placed",
+  sourcing: "sourcing",
+  quality_check: "quality_check",
+  shipped: "shipped",
+  customs: "customs",
+  in_transit: "in_transit",
+  delivered: "delivered",
+} as const;
+
+export interface UpdateShipmentStatusBody {
+  status: UpdateShipmentStatusBodyStatus;
+  currentLocation: string;
+  note?: string;
+}
+
 export interface TradeStatsOverview {
   countriesServed: number;
   shipmentsDelivered: number;
@@ -127,10 +182,230 @@ export interface TradeStatsOverview {
   yearsOfExperience: number;
 }
 
+export interface AdminStats {
+  totalQuotes: number;
+  pendingQuotes: number;
+  totalInquiries: number;
+  newInquiries: number;
+  totalShipments: number;
+  activeShipments: number;
+  totalSuppliers: number;
+  totalClients: number;
+  totalBlogPosts: number;
+}
+
 export interface Service {
   id: number;
   name: string;
   description: string;
   category: string;
   icon: string;
+}
+
+export type SupplierVerificationStatus =
+  (typeof SupplierVerificationStatus)[keyof typeof SupplierVerificationStatus];
+
+export const SupplierVerificationStatus = {
+  pending: "pending",
+  verified: "verified",
+  rejected: "rejected",
+  under_review: "under_review",
+} as const;
+
+export interface Supplier {
+  id: number;
+  name: string;
+  contactName?: string;
+  email?: string;
+  phone?: string;
+  city: string;
+  province?: string;
+  country: string;
+  productCategories: string[];
+  verificationStatus: SupplierVerificationStatus;
+  rating?: number;
+  auditDate?: string;
+  notes?: string;
+  createdAt: string;
+}
+
+export type CreateSupplierBodyVerificationStatus =
+  (typeof CreateSupplierBodyVerificationStatus)[keyof typeof CreateSupplierBodyVerificationStatus];
+
+export const CreateSupplierBodyVerificationStatus = {
+  pending: "pending",
+  verified: "verified",
+  rejected: "rejected",
+  under_review: "under_review",
+} as const;
+
+export interface CreateSupplierBody {
+  name: string;
+  contactName?: string;
+  email?: string;
+  phone?: string;
+  city: string;
+  province?: string;
+  country?: string;
+  productCategories?: string[];
+  verificationStatus?: CreateSupplierBodyVerificationStatus;
+  rating?: number;
+  notes?: string;
+}
+
+export type UpdateSupplierBodyVerificationStatus =
+  (typeof UpdateSupplierBodyVerificationStatus)[keyof typeof UpdateSupplierBodyVerificationStatus];
+
+export const UpdateSupplierBodyVerificationStatus = {
+  pending: "pending",
+  verified: "verified",
+  rejected: "rejected",
+  under_review: "under_review",
+} as const;
+
+export interface UpdateSupplierBody {
+  name?: string;
+  contactName?: string;
+  email?: string;
+  phone?: string;
+  city?: string;
+  verificationStatus?: UpdateSupplierBodyVerificationStatus;
+  rating?: number;
+  notes?: string;
+}
+
+export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus];
+
+export const ProductStatus = {
+  active: "active",
+  inactive: "inactive",
+  discontinued: "discontinued",
+} as const;
+
+export interface Product {
+  id: number;
+  name: string;
+  category: string;
+  description?: string;
+  moq: number;
+  unitPrice?: number;
+  currency: string;
+  supplierId?: number;
+  originCity?: string;
+  leadTimeDays?: number;
+  status: ProductStatus;
+  createdAt: string;
+}
+
+export interface CreateProductBody {
+  name: string;
+  category: string;
+  description?: string;
+  moq?: number;
+  unitPrice?: number;
+  currency?: string;
+  supplierId?: number;
+  originCity?: string;
+  leadTimeDays?: number;
+}
+
+export interface BlogPost {
+  id: number;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  author: string;
+  coverImage?: string;
+  published: string;
+  readTimeMinutes: string;
+  createdAt: string;
+}
+
+export interface CreateBlogPostBody {
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  author?: string;
+  coverImage?: string;
+  published?: string;
+  readTimeMinutes?: string;
+}
+
+export type ClientStatus = (typeof ClientStatus)[keyof typeof ClientStatus];
+
+export const ClientStatus = {
+  lead: "lead",
+  active: "active",
+  inactive: "inactive",
+  vip: "vip",
+} as const;
+
+export interface Client {
+  id: number;
+  name: string;
+  email: string;
+  company?: string;
+  phone?: string;
+  city?: string;
+  status: ClientStatus;
+  notes?: string;
+  createdAt: string;
+}
+
+export type CreateClientBodyStatus =
+  (typeof CreateClientBodyStatus)[keyof typeof CreateClientBodyStatus];
+
+export const CreateClientBodyStatus = {
+  lead: "lead",
+  active: "active",
+  inactive: "inactive",
+  vip: "vip",
+} as const;
+
+export interface CreateClientBody {
+  name: string;
+  email: string;
+  company?: string;
+  phone?: string;
+  city?: string;
+  status?: CreateClientBodyStatus;
+  notes?: string;
+}
+
+export type UpdateClientBodyStatus =
+  (typeof UpdateClientBodyStatus)[keyof typeof UpdateClientBodyStatus];
+
+export const UpdateClientBodyStatus = {
+  lead: "lead",
+  active: "active",
+  inactive: "inactive",
+  vip: "vip",
+} as const;
+
+export interface UpdateClientBody {
+  name?: string;
+  company?: string;
+  phone?: string;
+  city?: string;
+  status?: UpdateClientBodyStatus;
+  notes?: string;
+}
+
+export type CurrencyRatesRates = {
+  INR: number;
+  CNY: number;
+  AED: number;
+  USD: number;
+  EUR: number;
+  GBP: number;
+};
+
+export interface CurrencyRates {
+  base: string;
+  timestamp: number;
+  rates: CurrencyRatesRates;
 }

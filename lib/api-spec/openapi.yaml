@@ -9,24 +9,23 @@ servers:
     description: Base API path
 tags:
   - name: health
-    description: Health operations
   - name: quotes
-    description: Trade quote operations
   - name: inquiries
-    description: Contact and inquiry operations
   - name: tracking
-    description: Shipment tracking operations
   - name: stats
-    description: Trade statistics
   - name: services
-    description: Services listing
+  - name: suppliers
+  - name: products
+  - name: blog
+  - name: clients
+  - name: admin
+  - name: currency
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -67,6 +66,33 @@ paths:
                 items:
                   $ref: "#/components/schemas/Quote"
 
+  /quotes/{id}/status:
+    patch:
+      operationId: updateQuoteStatus
+      tags: [quotes]
+      summary: Update quote status (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateQuoteStatusBody"
+      responses:
+        "200":
+          description: Updated quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+        "404":
+          description: Not found
+
   /inquiries:
     post:
       operationId: createInquiry
@@ -85,6 +111,46 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Inquiry"
+    get:
+      operationId: listInquiries
+      tags: [inquiries]
+      summary: List inquiries (admin)
+      responses:
+        "200":
+          description: List of inquiries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Inquiry"
+
+  /inquiries/{id}/status:
+    patch:
+      operationId: updateInquiryStatus
+      tags: [inquiries]
+      summary: Update inquiry status (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateInquiryStatusBody"
+      responses:
+        "200":
+          description: Updated inquiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Inquiry"
+        "404":
+          description: Not found
 
   /tracking/{trackingNumber}:
     get:
@@ -107,6 +173,65 @@ paths:
         "404":
           description: Not found
 
+  /shipments:
+    get:
+      operationId: listShipments
+      tags: [tracking]
+      summary: List all shipments (admin)
+      responses:
+        "200":
+          description: List of shipments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ShipmentTracking"
+    post:
+      operationId: createShipment
+      tags: [tracking]
+      summary: Create a shipment (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateShipmentBody"
+      responses:
+        "201":
+          description: Shipment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShipmentTracking"
+
+  /shipments/{trackingNumber}/status:
+    patch:
+      operationId: updateShipmentStatus
+      tags: [tracking]
+      summary: Update shipment status (admin)
+      parameters:
+        - name: trackingNumber
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateShipmentStatusBody"
+      responses:
+        "200":
+          description: Updated shipment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShipmentTracking"
+        "404":
+          description: Not found
+
   /stats/overview:
     get:
       operationId: getTradeStatsOverview
@@ -119,6 +244,19 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TradeStatsOverview"
+
+  /stats/admin:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Get admin dashboard statistics
+      responses:
+        "200":
+          description: Admin statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
 
   /services:
     get:
@@ -135,6 +273,222 @@ paths:
                 items:
                   $ref: "#/components/schemas/Service"
 
+  /suppliers:
+    get:
+      operationId: listSuppliers
+      tags: [suppliers]
+      summary: List all suppliers
+      responses:
+        "200":
+          description: List of suppliers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Supplier"
+    post:
+      operationId: createSupplier
+      tags: [suppliers]
+      summary: Create a supplier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSupplierBody"
+      responses:
+        "201":
+          description: Supplier created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Supplier"
+
+  /suppliers/{id}:
+    patch:
+      operationId: updateSupplier
+      tags: [suppliers]
+      summary: Update a supplier
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSupplierBody"
+      responses:
+        "200":
+          description: Updated supplier
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Supplier"
+        "404":
+          description: Not found
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List all products
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductBody"
+      responses:
+        "201":
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /blog:
+    get:
+      operationId: listBlogPosts
+      tags: [blog]
+      summary: List published blog posts
+      responses:
+        "200":
+          description: List of blog posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BlogPost"
+    post:
+      operationId: createBlogPost
+      tags: [blog]
+      summary: Create a blog post (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBlogPostBody"
+      responses:
+        "201":
+          description: Blog post created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+
+  /blog/{slug}:
+    get:
+      operationId: getBlogPost
+      tags: [blog]
+      summary: Get a blog post by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Blog post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+        "404":
+          description: Not found
+
+  /clients:
+    get:
+      operationId: listClients
+      tags: [clients]
+      summary: List all clients/leads (admin)
+      responses:
+        "200":
+          description: List of clients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Client"
+    post:
+      operationId: createClient
+      tags: [clients]
+      summary: Create a client
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateClientBody"
+      responses:
+        "201":
+          description: Client created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Client"
+
+  /clients/{id}:
+    patch:
+      operationId: updateClient
+      tags: [clients]
+      summary: Update a client
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateClientBody"
+      responses:
+        "200":
+          description: Updated client
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Client"
+        "404":
+          description: Not found
+
+  /currency/rates:
+    get:
+      operationId: getCurrencyRates
+      tags: [currency]
+      summary: Get live currency exchange rates
+      responses:
+        "200":
+          description: Currency rates
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrencyRates"
+
 components:
   schemas:
     HealthStatus:
@@ -142,8 +496,7 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
     CreateQuoteBody:
       type: object
@@ -165,14 +518,15 @@ components:
           type: string
         contactName:
           type: string
-      required:
-        - product
-        - quantity
-        - originCountry
-        - destinationCountry
-        - shippingMethod
-        - contactEmail
-        - contactName
+      required: [product, quantity, originCountry, destinationCountry, shippingMethod, contactEmail, contactName]
+
+    UpdateQuoteStatusBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, processing, completed, rejected]
+      required: [status]
 
     Quote:
       type: object
@@ -207,20 +561,7 @@ components:
         createdAt:
           type: string
           format: date-time
-      required:
-        - id
-        - product
-        - quantity
-        - originCountry
-        - destinationCountry
-        - shippingMethod
-        - contactEmail
-        - contactName
-        - estimatedCost
-        - estimatedDays
-        - importDutyEstimate
-        - status
-        - createdAt
+      required: [id, product, quantity, originCountry, destinationCountry, shippingMethod, contactEmail, contactName, estimatedCost, estimatedDays, importDutyEstimate, status, createdAt]
 
     CreateInquiryBody:
       type: object
@@ -239,10 +580,15 @@ components:
           type: string
         budget:
           type: string
-      required:
-        - name
-        - email
-        - message
+      required: [name, email, message]
+
+    UpdateInquiryStatusBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [new, in_review, responded, closed]
+      required: [status]
 
     Inquiry:
       type: object
@@ -269,13 +615,7 @@ components:
         createdAt:
           type: string
           format: date-time
-      required:
-        - id
-        - name
-        - email
-        - message
-        - status
-        - createdAt
+      required: [id, name, email, message, status, createdAt]
 
     ShipmentTracking:
       type: object
@@ -300,15 +640,35 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/TrackingEvent"
-      required:
-        - trackingNumber
-        - product
-        - status
-        - currentLocation
-        - origin
-        - destination
-        - estimatedDelivery
-        - events
+      required: [trackingNumber, product, status, currentLocation, origin, destination, estimatedDelivery, events]
+
+    CreateShipmentBody:
+      type: object
+      properties:
+        trackingNumber:
+          type: string
+        product:
+          type: string
+        origin:
+          type: string
+        destination:
+          type: string
+        estimatedDelivery:
+          type: string
+          format: date-time
+      required: [trackingNumber, product, origin, destination, estimatedDelivery]
+
+    UpdateShipmentStatusBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [order_placed, sourcing, quality_check, shipped, customs, in_transit, delivered]
+        currentLocation:
+          type: string
+        note:
+          type: string
+      required: [status, currentLocation]
 
     TrackingEvent:
       type: object
@@ -322,11 +682,7 @@ components:
           type: string
         completed:
           type: boolean
-      required:
-        - timestamp
-        - location
-        - description
-        - completed
+      required: [timestamp, location, description, completed]
 
     TradeStatsOverview:
       type: object
@@ -343,13 +699,30 @@ components:
           type: number
         yearsOfExperience:
           type: integer
-      required:
-        - countriesServed
-        - shipmentsDelivered
-        - containersManaged
-        - trustedSuppliers
-        - clientSatisfactionPercent
-        - yearsOfExperience
+      required: [countriesServed, shipmentsDelivered, containersManaged, trustedSuppliers, clientSatisfactionPercent, yearsOfExperience]
+
+    AdminStats:
+      type: object
+      properties:
+        totalQuotes:
+          type: integer
+        pendingQuotes:
+          type: integer
+        totalInquiries:
+          type: integer
+        newInquiries:
+          type: integer
+        totalShipments:
+          type: integer
+        activeShipments:
+          type: integer
+        totalSuppliers:
+          type: integer
+        totalClients:
+          type: integer
+        totalBlogPosts:
+          type: integer
+      required: [totalQuotes, pendingQuotes, totalInquiries, newInquiries, totalShipments, activeShipments, totalSuppliers, totalClients, totalBlogPosts]
 
     Service:
       type: object
@@ -364,9 +737,285 @@ components:
           type: string
         icon:
           type: string
-      required:
-        - id
-        - name
-        - description
-        - category
-        - icon
+      required: [id, name, description, category, icon]
+
+    Supplier:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        contactName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        city:
+          type: string
+        province:
+          type: string
+        country:
+          type: string
+        productCategories:
+          type: array
+          items:
+            type: string
+        verificationStatus:
+          type: string
+          enum: [pending, verified, rejected, under_review]
+        rating:
+          type: integer
+        auditDate:
+          type: string
+          format: date-time
+        notes:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, city, country, productCategories, verificationStatus, createdAt]
+
+    CreateSupplierBody:
+      type: object
+      properties:
+        name:
+          type: string
+        contactName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        city:
+          type: string
+        province:
+          type: string
+        country:
+          type: string
+        productCategories:
+          type: array
+          items:
+            type: string
+        verificationStatus:
+          type: string
+          enum: [pending, verified, rejected, under_review]
+        rating:
+          type: integer
+        notes:
+          type: string
+      required: [name, city]
+
+    UpdateSupplierBody:
+      type: object
+      properties:
+        name:
+          type: string
+        contactName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        city:
+          type: string
+        verificationStatus:
+          type: string
+          enum: [pending, verified, rejected, under_review]
+        rating:
+          type: integer
+        notes:
+          type: string
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        moq:
+          type: integer
+        unitPrice:
+          type: number
+        currency:
+          type: string
+        supplierId:
+          type: integer
+        originCity:
+          type: string
+        leadTimeDays:
+          type: integer
+        status:
+          type: string
+          enum: [active, inactive, discontinued]
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, category, moq, currency, status, createdAt]
+
+    CreateProductBody:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        moq:
+          type: integer
+        unitPrice:
+          type: number
+        currency:
+          type: string
+        supplierId:
+          type: integer
+        originCity:
+          type: string
+        leadTimeDays:
+          type: integer
+      required: [name, category]
+
+    BlogPost:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        excerpt:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        author:
+          type: string
+        coverImage:
+          type: string
+        published:
+          type: string
+        readTimeMinutes:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, title, slug, excerpt, content, category, author, published, readTimeMinutes, createdAt]
+
+    CreateBlogPostBody:
+      type: object
+      properties:
+        title:
+          type: string
+        slug:
+          type: string
+        excerpt:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        author:
+          type: string
+        coverImage:
+          type: string
+        published:
+          type: string
+        readTimeMinutes:
+          type: string
+      required: [title, slug, excerpt, content, category]
+
+    Client:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        company:
+          type: string
+        phone:
+          type: string
+        city:
+          type: string
+        status:
+          type: string
+          enum: [lead, active, inactive, vip]
+        notes:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, email, status, createdAt]
+
+    CreateClientBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        company:
+          type: string
+        phone:
+          type: string
+        city:
+          type: string
+        status:
+          type: string
+          enum: [lead, active, inactive, vip]
+        notes:
+          type: string
+      required: [name, email]
+
+    UpdateClientBody:
+      type: object
+      properties:
+        name:
+          type: string
+        company:
+          type: string
+        phone:
+          type: string
+        city:
+          type: string
+        status:
+          type: string
+          enum: [lead, active, inactive, vip]
+        notes:
+          type: string
+
+    CurrencyRates:
+      type: object
+      properties:
+        base:
+          type: string
+        timestamp:
+          type: integer
+        rates:
+          type: object
+          properties:
+            INR:
+              type: number
+            CNY:
+              type: number
+            AED:
+              type: number
+            USD:
+              type: number
+            EUR:
+              type: number
+            GBP:
+              type: number
+          required: [INR, CNY, AED, USD, EUR, GBP]
+      required: [base, timestamp, rates]

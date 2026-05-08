@@ -34,9 +34,13 @@ Ultra-premium China-to-India B2B import/export platform website for Amrin Global
 ## Database Schema
 
 - `quotes` — trade quote requests with auto cost/duty estimation
-- `inquiries` — contact/inquiry form submissions  
+- `inquiries` — contact/inquiry form submissions
 - `shipments` — shipment tracking data with JSON events array
 - `services` — service offerings (seeded: 8 services)
+- `suppliers` — Chinese supplier network with verification status and ratings
+- `products` — product catalog linked to suppliers (MOQ, pricing, lead times)
+- `clients` — CRM table for leads, active clients, VIP clients
+- `blog_posts` — SEO blog content (category, slug, published flag)
 
 Demo tracking numbers: **AG-2025-001** (in customs, Mumbai) and **AG-2025-002** (sourcing, Guangzhou)
 
@@ -47,15 +51,44 @@ Demo tracking numbers: **AG-2025-001** (in customs, Mumbai) and **AG-2025-002** 
 - `orval.config.ts` has `schemas` option removed from zod target to prevent duplicate TypeScript type generation
 - framer-motion `ease` strings in variants must use `as const` to satisfy strict Variant type
 - SVG `<animate>` uses `begin` attribute (not `delay`) for timing offset
+- Admin.tsx uses explicit `AdminStats` type import (not `ReturnType<typeof useGetAdminStats>["data"]`) to avoid TS2339 on `{}` inference
 
 ## Product
 
+### Public Pages (10 total)
 - **Homepage**: Ultra-luxury split hero with animated China→India SVG trade route, floating glass cards, animated counters, 8-service grid, China specialization section, 6-step process timeline, infinite-scroll testimonials, premium CTA
+- **Services, China Sourcing, Tracking, Quote, Contact, Trade Intelligence, About** — full pages wired to live API
+- **Blog** — SEO content hub with 6 seeded posts, featured article layout, category browse
+- **Admin Dashboard** — enterprise panel at `/admin` with full CRUD for all entities
+
+### Admin Dashboard (`/admin`)
+- **Dashboard** — live stats across all entities, platform status
+- **Shipment Management** — create, view, update shipment status
+- **Quote Review** — view all quotes, approve/reject with one click
+- **Inquiry CRM** — contact form responses with status pipeline (new → in_review → responded → closed)
+- **Supplier Network** — 6 seeded Chinese suppliers, add/search/verify
+- **Client CRM** — 6 seeded Indian clients (lead/active/vip), add/search
+- **Blog & CMS** — publish new posts from the admin UI
+- **Analytics** — conversion rates, delivery metrics, operations breakdown
+
+### API Endpoints
+- `/api/quotes` — GET (list), POST (create), PATCH /:id/status
+- `/api/inquiries` — GET (list), POST (create), PATCH /:id/status
+- `/api/tracking/:trackingNumber` — GET
+- `/api/shipments` — GET (list), POST (create), PATCH /:trackingNumber/status
+- `/api/stats/overview` — public trade stats
+- `/api/stats/admin` — live admin dashboard stats
+- `/api/services` — GET list
+- `/api/suppliers` — GET (list), POST (create), PATCH /:id
+- `/api/products` — GET (list), POST (create)
+- `/api/clients` — GET (list), POST (create), PATCH /:id
+- `/api/blog` — GET (published list), POST (create), GET /:slug
+- `/api/currency/rates` — live USD exchange rates (6h cache, fallback to static)
+
+### Loading Screen & UX
 - **Loading Screen**: 1.8s animated intro with letter-by-letter logo reveal, trade route animation, luxury progress bar
 - **Custom Cursor**: Dual-ring spring-physics cursor on desktop
 - **Page Transitions**: framer-motion AnimatePresence fade between all routes
-- **8 Pages**: Home, Services, China Sourcing, Tracking, Quote (multi-step), Trade Intelligence, About, Contact
-- **API**: Quotes (with cost estimation), Inquiries, Shipment Tracking, Trade Stats, Services
 
 ## User preferences
 
@@ -72,6 +105,7 @@ Demo tracking numbers: **AG-2025-001** (in customs, Mumbai) and **AG-2025-002** 
 - The testimonials infinite-scroll uses CSS `@keyframes scrollLeft` defined in index.css
 - Loading screen shows on every fresh page load (1.8s) — this is intentional UX
 - The screenshot tool always captures the loading screen since it reloads fresh
+- Admin page at `/admin` has no auth gate — it's a management interface (auth can be added later)
 
 ## Pointers
 

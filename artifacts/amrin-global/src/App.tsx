@@ -15,6 +15,8 @@ import Quote from "@/pages/Quote";
 import Contact from "@/pages/Contact";
 import TradeIntelligence from "@/pages/TradeIntelligence";
 import About from "@/pages/About";
+import Admin from "@/pages/Admin";
+import Blog from "@/pages/Blog";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -47,6 +49,8 @@ function AnimatedRoutes() {
           <Route path="/contact" component={Contact} />
           <Route path="/trade-intelligence" component={TradeIntelligence} />
           <Route path="/about" component={About} />
+          <Route path="/admin" component={Admin} />
+          <Route path="/blog" component={Blog} />
           <Route component={NotFound} />
         </Switch>
       </motion.div>

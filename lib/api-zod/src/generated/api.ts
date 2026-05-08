@@ -8,7 +8,6 @@
 import * as zod from "zod";
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -51,6 +50,34 @@ export const ListQuotesResponseItem = zod.object({
 export const ListQuotesResponse = zod.array(ListQuotesResponseItem);
 
 /**
+ * @summary Update quote status (admin)
+ */
+export const UpdateQuoteStatusParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateQuoteStatusBody = zod.object({
+  status: zod.enum(["pending", "processing", "completed", "rejected"]),
+});
+
+export const UpdateQuoteStatusResponse = zod.object({
+  id: zod.number(),
+  product: zod.string(),
+  quantity: zod.number(),
+  originCountry: zod.string(),
+  destinationCountry: zod.string(),
+  weight: zod.number().optional(),
+  shippingMethod: zod.string(),
+  contactEmail: zod.string(),
+  contactName: zod.string(),
+  estimatedCost: zod.number(),
+  estimatedDays: zod.number(),
+  importDutyEstimate: zod.number(),
+  status: zod.enum(["pending", "processing", "completed", "rejected"]),
+  createdAt: zod.coerce.date(),
+});
+
+/**
  * @summary Submit a contact inquiry
  */
 export const CreateInquiryBody = zod.object({
@@ -64,6 +91,47 @@ export const CreateInquiryBody = zod.object({
 });
 
 /**
+ * @summary List inquiries (admin)
+ */
+export const ListInquiriesResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  phone: zod.string().optional(),
+  company: zod.string().optional(),
+  service: zod.string().optional(),
+  message: zod.string(),
+  budget: zod.string().optional(),
+  status: zod.enum(["new", "in_review", "responded", "closed"]),
+  createdAt: zod.coerce.date(),
+});
+export const ListInquiriesResponse = zod.array(ListInquiriesResponseItem);
+
+/**
+ * @summary Update inquiry status (admin)
+ */
+export const UpdateInquiryStatusParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateInquiryStatusBody = zod.object({
+  status: zod.enum(["new", "in_review", "responded", "closed"]),
+});
+
+export const UpdateInquiryStatusResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  phone: zod.string().optional(),
+  company: zod.string().optional(),
+  service: zod.string().optional(),
+  message: zod.string(),
+  budget: zod.string().optional(),
+  status: zod.enum(["new", "in_review", "responded", "closed"]),
+  createdAt: zod.coerce.date(),
+});
+
+/**
  * @summary Get shipment tracking info
  */
 export const GetShipmentTrackingParams = zod.object({
@@ -71,6 +139,94 @@ export const GetShipmentTrackingParams = zod.object({
 });
 
 export const GetShipmentTrackingResponse = zod.object({
+  trackingNumber: zod.string(),
+  product: zod.string(),
+  status: zod.enum([
+    "order_placed",
+    "sourcing",
+    "quality_check",
+    "shipped",
+    "customs",
+    "in_transit",
+    "delivered",
+  ]),
+  currentLocation: zod.string(),
+  origin: zod.string(),
+  destination: zod.string(),
+  estimatedDelivery: zod.coerce.date(),
+  events: zod.array(
+    zod.object({
+      timestamp: zod.coerce.date(),
+      location: zod.string(),
+      description: zod.string(),
+      completed: zod.boolean(),
+    }),
+  ),
+});
+
+/**
+ * @summary List all shipments (admin)
+ */
+export const ListShipmentsResponseItem = zod.object({
+  trackingNumber: zod.string(),
+  product: zod.string(),
+  status: zod.enum([
+    "order_placed",
+    "sourcing",
+    "quality_check",
+    "shipped",
+    "customs",
+    "in_transit",
+    "delivered",
+  ]),
+  currentLocation: zod.string(),
+  origin: zod.string(),
+  destination: zod.string(),
+  estimatedDelivery: zod.coerce.date(),
+  events: zod.array(
+    zod.object({
+      timestamp: zod.coerce.date(),
+      location: zod.string(),
+      description: zod.string(),
+      completed: zod.boolean(),
+    }),
+  ),
+});
+export const ListShipmentsResponse = zod.array(ListShipmentsResponseItem);
+
+/**
+ * @summary Create a shipment (admin)
+ */
+export const CreateShipmentBody = zod.object({
+  trackingNumber: zod.string(),
+  product: zod.string(),
+  origin: zod.string(),
+  destination: zod.string(),
+  estimatedDelivery: zod.coerce.date(),
+});
+
+/**
+ * @summary Update shipment status (admin)
+ */
+export const UpdateShipmentStatusParams = zod.object({
+  trackingNumber: zod.coerce.string(),
+});
+
+export const UpdateShipmentStatusBody = zod.object({
+  status: zod.enum([
+    "order_placed",
+    "sourcing",
+    "quality_check",
+    "shipped",
+    "customs",
+    "in_transit",
+    "delivered",
+  ]),
+  currentLocation: zod.string(),
+  note: zod.string().optional(),
+});
+
+export const UpdateShipmentStatusResponse = zod.object({
   trackingNumber: zod.string(),
   product: zod.string(),
   status: zod.enum([
@@ -109,6 +265,21 @@ export const GetTradeStatsOverviewResponse = zod.object({
 });
 
 /**
+ * @summary Get admin dashboard statistics
+ */
+export const GetAdminStatsResponse = zod.object({
+  totalQuotes: zod.number(),
+  pendingQuotes: zod.number(),
+  totalInquiries: zod.number(),
+  newInquiries: zod.number(),
+  totalShipments: zod.number(),
+  activeShipments: zod.number(),
+  totalSuppliers: zod.number(),
+  totalClients: zod.number(),
+  totalBlogPosts: zod.number(),
+});
+
+/**
  * @summary List all services offered
  */
 export const ListServicesResponseItem = zod.object({
@@ -119,3 +290,251 @@ export const ListServicesResponseItem = zod.object({
   icon: zod.string(),
 });
 export const ListServicesResponse = zod.array(ListServicesResponseItem);
+
+/**
+ * @summary List all suppliers
+ */
+export const ListSuppliersResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  contactName: zod.string().optional(),
+  email: zod.string().optional(),
+  phone: zod.string().optional(),
+  city: zod.string(),
+  province: zod.string().optional(),
+  country: zod.string(),
+  productCategories: zod.array(zod.string()),
+  verificationStatus: zod.enum([
+    "pending",
+    "verified",
+    "rejected",
+    "under_review",
+  ]),
+  rating: zod.number().optional(),
+  auditDate: zod.coerce.date().optional(),
+  notes: zod.string().optional(),
+  createdAt: zod.coerce.date(),
+});
+export const ListSuppliersResponse = zod.array(ListSuppliersResponseItem);
+
+/**
+ * @summary Create a supplier
+ */
+export const CreateSupplierBody = zod.object({
+  name: zod.string(),
+  contactName: zod.string().optional(),
+  email: zod.string().optional(),
+  phone: zod.string().optional(),
+  city: zod.string(),
+  province: zod.string().optional(),
+  country: zod.string().optional(),
+  productCategories: zod.array(zod.string()).optional(),
+  verificationStatus: zod
+    .enum(["pending", "verified", "rejected", "under_review"])
+    .optional(),
+  rating: zod.number().optional(),
+  notes: zod.string().optional(),
+});
+
+/**
+ * @summary Update a supplier
+ */
+export const UpdateSupplierParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateSupplierBody = zod.object({
+  name: zod.string().optional(),
+  contactName: zod.string().optional(),
+  email: zod.string().optional(),
+  phone: zod.string().optional(),
+  city: zod.string().optional(),
+  verificationStatus: zod
+    .enum(["pending", "verified", "rejected", "under_review"])
+    .optional(),
+  rating: zod.number().optional(),
+  notes: zod.string().optional(),
+});
+
+export const UpdateSupplierResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  contactName: zod.string().optional(),
+  email: zod.string().optional(),
+  phone: zod.string().optional(),
+  city: zod.string(),
+  province: zod.string().optional(),
+  country: zod.string(),
+  productCategories: zod.array(zod.string()),
+  verificationStatus: zod.enum([
+    "pending",
+    "verified",
+    "rejected",
+    "under_review",
+  ]),
+  rating: zod.number().optional(),
+  auditDate: zod.coerce.date().optional(),
+  notes: zod.string().optional(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary List all products
+ */
+export const ListProductsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  category: zod.string(),
+  description: zod.string().optional(),
+  moq: zod.number(),
+  unitPrice: zod.number().optional(),
+  currency: zod.string(),
+  supplierId: zod.number().optional(),
+  originCity: zod.string().optional(),
+  leadTimeDays: zod.number().optional(),
+  status: zod.enum(["active", "inactive", "discontinued"]),
+  createdAt: zod.coerce.date(),
+});
+export const ListProductsResponse = zod.array(ListProductsResponseItem);
+
+/**
+ * @summary Create a product
+ */
+export const CreateProductBody = zod.object({
+  name: zod.string(),
+  category: zod.string(),
+  description: zod.string().optional(),
+  moq: zod.number().optional(),
+  unitPrice: zod.number().optional(),
+  currency: zod.string().optional(),
+  supplierId: zod.number().optional(),
+  originCity: zod.string().optional(),
+  leadTimeDays: zod.number().optional(),
+});
+
+/**
+ * @summary List published blog posts
+ */
+export const ListBlogPostsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  slug: zod.string(),
+  excerpt: zod.string(),
+  content: zod.string(),
+  category: zod.string(),
+  author: zod.string(),
+  coverImage: zod.string().optional(),
+  published: zod.string(),
+  readTimeMinutes: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListBlogPostsResponse = zod.array(ListBlogPostsResponseItem);
+
+/**
+ * @summary Create a blog post (admin)
+ */
+export const CreateBlogPostBody = zod.object({
+  title: zod.string(),
+  slug: zod.string(),
+  excerpt: zod.string(),
+  content: zod.string(),
+  category: zod.string(),
+  author: zod.string().optional(),
+  coverImage: zod.string().optional(),
+  published: zod.string().optional(),
+  readTimeMinutes: zod.string().optional(),
+});
+
+/**
+ * @summary Get a blog post by slug
+ */
+export const GetBlogPostParams = zod.object({
+  slug: zod.coerce.string(),
+});
+
+export const GetBlogPostResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  slug: zod.string(),
+  excerpt: zod.string(),
+  content: zod.string(),
+  category: zod.string(),
+  author: zod.string(),
+  coverImage: zod.string().optional(),
+  published: zod.string(),
+  readTimeMinutes: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary List all clients/leads (admin)
+ */
+export const ListClientsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  company: zod.string().optional(),
+  phone: zod.string().optional(),
+  city: zod.string().optional(),
+  status: zod.enum(["lead", "active", "inactive", "vip"]),
+  notes: zod.string().optional(),
+  createdAt: zod.coerce.date(),
+});
+export const ListClientsResponse = zod.array(ListClientsResponseItem);
+
+/**
+ * @summary Create a client
+ */
+export const CreateClientBody = zod.object({
+  name: zod.string(),
+  email: zod.string(),
+  company: zod.string().optional(),
+  phone: zod.string().optional(),
+  city: zod.string().optional(),
+  status: zod.enum(["lead", "active", "inactive", "vip"]).optional(),
+  notes: zod.string().optional(),
+});
+
+/**
+ * @summary Update a client
+ */
+export const UpdateClientParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateClientBody = zod.object({
+  name: zod.string().optional(),
+  company: zod.string().optional(),
+  phone: zod.string().optional(),
+  city: zod.string().optional(),
+  status: zod.enum(["lead", "active", "inactive", "vip"]).optional(),
+  notes: zod.string().optional(),
+});
+
+export const UpdateClientResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  company: zod.string().optional(),
+  phone: zod.string().optional(),
+  city: zod.string().optional(),
+  status: zod.enum(["lead", "active", "inactive", "vip"]),
+  notes: zod.string().optional(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Get live currency exchange rates
+ */
+export const GetCurrencyRatesResponse = zod.object({
+  base: zod.string(),
+  timestamp: zod.number(),
+  rates: zod.object({
+    INR: zod.number(),
+    CNY: zod.number(),
+    AED: zod.number(),
+    USD: zod.number(),
+    EUR: zod.number(),
+    GBP: zod.number(),
+  }),
+});
