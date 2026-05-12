@@ -5,6 +5,7 @@ import { LoadingScreen } from "./LoadingScreen";
 import { CustomCursor } from "./CustomCursor";
 import { SmartFloatingCTA } from "./SmartFloatingCTA";
 import { ExitIntentPopup } from "./ExitIntentPopup";
+import { TradeAssistant } from "@/components/chat/TradeAssistant";
 import { motion, useMotionValue } from "framer-motion";
 
 interface AppLayoutProps {
@@ -45,6 +46,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       <Footer />
 
       <SmartFloatingCTA />
+      <TradeAssistant />
     </div>
   );
 }

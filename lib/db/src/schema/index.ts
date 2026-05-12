@@ -6,3 +6,5 @@ export * from "./suppliers";
 export * from "./products";
 export * from "./blog";
 export * from "./clients";
+export * from "./conversations";
+export * from "./messages";

@@ -10,6 +10,7 @@ import { useGetTradeStatsOverview, useListServices } from "@workspace/api-client
 import { Button } from "@/components/ui/button";
 import { ActivityTicker } from "@/components/home/ActivityTicker";
 import { QuoteCalculator } from "@/components/home/QuoteCalculator";
+import { TrustedBrands } from "@/components/home/TrustedBrands";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 30 },
@@ -201,6 +202,7 @@ export default function Home() {
       </section>
 
       <ActivityTicker />
+      <TrustedBrands />
 
       {/* Section 2: FLOATING TRUST BAR */}
       <section className="bg-[#EAE3E0] py-12 relative z-20 border-y border-[#C9AD98]/20 shadow-xl">

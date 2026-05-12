@@ -11,6 +11,7 @@ import blogRouter from "./blog";
 import clientsRouter from "./clients";
 import adminRouter from "./admin";
 import currencyRouter from "./currency";
+import openaiRouter from "./openai";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(blogRouter);
 router.use(clientsRouter);
 router.use(adminRouter);
 router.use(currencyRouter);
+router.use(openaiRouter);
 
 export default router;
