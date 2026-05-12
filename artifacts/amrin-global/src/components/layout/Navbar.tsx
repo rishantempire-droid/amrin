@@ -10,7 +10,8 @@ const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/china-sourcing", label: "China Sourcing" },
   { href: "/trade-intelligence", label: "Intelligence" },
-  { href: "/tracking", label: "Tracking" },
+  { href: "/blog", label: "Blog" },
+  { href: "/portal", label: "Portal" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

@@ -8,6 +8,8 @@ import {
 } from "lucide-react";
 import { useGetTradeStatsOverview, useListServices } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
+import { ActivityTicker } from "@/components/home/ActivityTicker";
+import { QuoteCalculator } from "@/components/home/QuoteCalculator";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 30 },
@@ -197,6 +199,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ActivityTicker />
 
       {/* Section 2: FLOATING TRUST BAR */}
       <section className="bg-[#EAE3E0] py-12 relative z-20 border-y border-[#C9AD98]/20 shadow-xl">
@@ -438,6 +442,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <QuoteCalculator />
 
       {/* Section 7: PREMIUM CTA */}
       <section className="relative py-40 bg-[#142334] overflow-hidden border-t border-[#C9AD98]/10">
